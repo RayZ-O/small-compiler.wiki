@@ -29,4 +29,34 @@
 |\<Statement\> ::=  **%**\<Expression\>||[ExpressionStatement](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ExpressionStatement.java)|
 |\<Statement\> ::=  **return** \<Expression\>||[ReturnStatement](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ReturnStatement.java)|
 |\<Statement\> ::=  ϵ||Should not add anything to the AST|
+||[Expression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/Expression.java)||
+|\<ClosureEvalExpression\> ∷= **IDENT (**\<ExpressionList\>**)** ||[ClosureEvalExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ClosureEvalExpression.java)|
+||[LValue](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/LValue.java)||
+|\<LValue\> ::= **IDENT**||[IdentLValue](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/IdentLValue.java)|
+|\<LValue\> ::= **IDENT [** \<Expression\> **]**||[ExpressionLValue](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ExpressionLValue.java)|
+|\<List\> ∷= **@ [** <ExpressionList> **]**||[ListExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ListExpression.java)|
+|\<ExpressionList\> ∷= ϵ \| \<Expression\> ( **,** \<Expression\> )*||List\<Expression\>|
+|\<KeyValueExpression\> ::= \<Expression\> **:** \<Expression\>||[KeyValueExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/KeyValueExpression.java)| 
+|\<KeyValueList\> ∷= ϵ \| \<KeyValueExpression\> ( **,** \<KeyValueExpression\> ) *||List\<KeyValueExpression\>|  
+|\<MapList\> ∷= **@@[** \<KeyValueList\> **]**||[MapListExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/MapListExpression.java)|
+|\<RangeExpr\> ∷ \<Expression\> **..** \<Expression\> ||[RangeExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/RangeExpression.java)| 
+|\<Expression\> ::= \<Term\> (\<RelOp\> \<Term\>)*||[BinaryExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/BinaryExpression.java)| 
+|\<Term\> ::= \<Elem\> (\<WeakOp\> \<Elem\>)*||[BinaryExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/BinaryExpression.java)|
+|\<Elem\> ::= \<Thing\> ( \<StrongOp\> \<Thing\>)*||[BinaryExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/BinaryExpression.java)|
+|\<Thing\> ∷= \<Factor\> ( \<VeryStrongOp\> \<Factor\> )*||[BinaryExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/BinaryExpression.java)|
+|\<Factor\>::= **IDENT**||[IdentExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/IdentExpression.java)| 
+|\<Factor\>::= **IDENT [** \<Expression\> **]** ||[ListOrMapElemExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ListOrMapElemExpression.java)|
+|\<Factor\>::= **INT_LIT**||[IntLitExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/IntLitExpression.java)|
+|\<Factor\>::= **true** \| **false**||[BooleanLitExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/BooleanLitExpression.java)|
+|\<Factor\>::= **STRING_LIT**||[StringLitExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/StringLitExpression.java)|
+|\<Factor\>::= **(** \<Expression\> **)**||result of \<Expression\>| 
+|\<Factor\>::= **!** \<Factor\>||[UnaryExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/UnaryExpression.java)| 
+|\<Factor\>::= **-**\<Factor\> ||[UnaryExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/UnaryExpression.java)|
+|\<Factor\>::= **size(**\<Expression\> **)** ||[SizeExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/SizeExpression.java)|
+|\<Factor\>::= **key(**\<Expression **)** ||[KeyExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/KeyExpression.java)|
+|\<Factor\>::= **value(**\<Expression \>**)** ||[ValueExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ValueExpression.java)|
+|\<Factor\>::= \<ClosureEvalExpression\> ||[ClosureEvalExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ClosureEvalExpression.java)|
+|\<Factor\>::= \<Closure\> ||[ClosureExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ClosureExpression.java)|
+|\<Factor\>::= \<List\>||[ListExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/ListExpression.java)|
+|\<Factor\>::= \<MapList\> ||[MapListExpression](https://github.com/RayZ-O/small-compiler/blob/master/src/main/java/cop5555sp15/ast/MapListExpression.java)|
 
