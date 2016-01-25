@@ -12,5 +12,5 @@ A small programming language compiler is incrementally implemented using [Test-d
 
 
 Required Libraries:
-* JUnit
-* ASM
+* JUnit 4.11
+* ASM 5.0.3
