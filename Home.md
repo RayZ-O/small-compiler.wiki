@@ -1,7 +1,7 @@
 Welcome to the small-compiler wiki!
 
 ## Overview
-A small programming language compiler implemented in Java. [Test-driven development(TDD)](https://en.wikipedia.org/wiki/Test-driven_development) is used in this project and JUnit is used as the unit test framework.
+A small programming language compiler is incrementally implemented using [Test-driven development(TDD)](https://en.wikipedia.org/wiki/Test-driven_development) in Java. JUnit is used as the unit test framework.
 
 ## Outline
 * Scanner
